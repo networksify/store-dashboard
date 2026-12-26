@@ -230,9 +230,9 @@ export function SalesTrendCard({
           aria-label={`${t("overview.sales.title")} — ${t(RANGE_LABEL_KEYS[range])}`}
           className="h-auto w-full"
         >
-          <span>
+          <title>
             {t("overview.sales.title")} — {t(RANGE_LABEL_KEYS[range])}
-          </span>
+          </title>
           <defs>
             <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor="#DC2626" stopOpacity="0.22" />

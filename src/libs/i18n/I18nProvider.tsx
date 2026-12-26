@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import type { Lang } from "@/constants/interfaces";
+import { LANGUAGES } from "@/libs/funcs/languageDetection";
 import {
   dictionaries,
   translate,
@@ -51,7 +52,10 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const toggleLang = useCallback(() => {
-    persistLanguage(lang === "ar" ? "en" : "ar");
+    const currentIndex = LANGUAGES.indexOf(lang);
+    const nextLang =
+      LANGUAGES[(currentIndex + 1) % LANGUAGES.length] ?? LANGUAGES[0];
+    persistLanguage(nextLang);
   }, [lang]);
 
   const value = useMemo<I18nContextValue>(
