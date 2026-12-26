@@ -7,7 +7,7 @@ import {
   getTheme,
 } from "@/libs/funcs/themeDetection";
 
-const SERVER_THEME: Theme = "dark";
+const SERVER_THEME: Theme = "light";
 
 function subscribe(onStoreChange: () => void) {
   if (typeof window === "undefined") {
@@ -19,9 +19,16 @@ function subscribe(onStoreChange: () => void) {
   window.addEventListener(THEME_CHANGE_EVENT, handleChange);
   window.addEventListener("storage", handleChange);
 
+  const media =
+    typeof window.matchMedia === "function"
+      ? window.matchMedia("(prefers-color-scheme: dark)")
+      : null;
+  media?.addEventListener("change", handleChange);
+
   return () => {
     window.removeEventListener(THEME_CHANGE_EVENT, handleChange);
     window.removeEventListener("storage", handleChange);
+    media?.removeEventListener("change", handleChange);
   };
 }
 

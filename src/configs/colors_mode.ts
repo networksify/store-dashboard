@@ -1,43 +1,43 @@
 import type { ThemeColors, ThemeMode } from "@/constants/interfaces";
 
-// Dark Mode
+// Dark Mode — warm charcoal with crimson accents
 export const dark_mode_colors: ThemeColors = {
-  bg: "#111111",
-  bg_secondary: "#1a1a1a",
-  surface: "rgba(255, 255, 255, 0.04)",
-  surface_hover: "rgba(255, 255, 255, 0.08)",
-  button_color: "#D42525",
-  button_text_color: "#ffffff",
-  border_color: "#ffffff",
-  text_focus_color: "#D42525",
-  text_default_color: "#ffffff",
-  text_muted_color: "rgba(255, 255, 255, 0.65)",
-  text_hove_color: "#D42525",
+  bg: "#120E0E",
+  bg_secondary: "#171212",
+  surface: "#1C1616",
+  surface_hover: "#261D1D",
+  button_color: "#DC2626",
+  button_text_color: "#FFFFFF",
+  border_color: "#3A2727",
+  text_focus_color: "#F87171",
+  text_default_color: "#F5EFEE",
+  text_muted_color: "rgba(245, 239, 238, 0.62)",
+  text_hove_color: "#F87171",
   transparent: "transparent",
-  glass_bg: "rgba(17, 17, 17, 0.55)",
-  glass_border: "rgba(255, 255, 255, 0.14)",
-  glass_shadow: "rgba(0, 0, 0, 0.35)",
-  overlay: "rgba(0, 0, 0, 0.6)",
+  glass_bg: "rgba(23, 18, 18, 0.78)",
+  glass_border: "rgba(243, 213, 210, 0.12)",
+  glass_shadow: "rgba(0, 0, 0, 0.45)",
+  overlay: "rgba(0, 0, 0, 0.65)",
 };
 
-// Light Mode
+// Light Mode — warm off-white/blush with crimson accents
 export const light_mode_colors: ThemeColors = {
-  bg: "#f7f5f5",
-  bg_secondary: "#ffffff",
-  surface: "rgba(212, 37, 37, 0.04)",
-  surface_hover: "rgba(212, 37, 37, 0.08)",
-  button_color: "#D42525",
-  button_text_color: "#ffffff",
-  border_color: "#D42525",
-  text_focus_color: "#D42525",
-  text_default_color: "#1f1f1f",
-  text_muted_color: "rgba(31, 31, 31, 0.65)",
-  text_hove_color: "#D42525",
+  bg: "#FAF6F5",
+  bg_secondary: "#FDF7F6",
+  surface: "#FFFFFF",
+  surface_hover: "#FDF0EF",
+  button_color: "#DC2626",
+  button_text_color: "#FFFFFF",
+  border_color: "#F3D5D2",
+  text_focus_color: "#DC2626",
+  text_default_color: "#1F2937",
+  text_muted_color: "#6B7280",
+  text_hove_color: "#B91C1C",
   transparent: "transparent",
-  glass_bg: "rgba(255, 255, 255, 0.65)",
-  glass_border: "rgba(212, 37, 37, 0.22)",
-  glass_shadow: "rgba(212, 37, 37, 0.12)",
-  overlay: "rgba(212, 37, 37, 0.18)",
+  glass_bg: "rgba(255, 255, 255, 0.82)",
+  glass_border: "#F3D5D2",
+  glass_shadow: "rgba(220, 38, 38, 0.08)",
+  overlay: "rgba(31, 41, 55, 0.35)",
 };
 
 export const theme_colors: Record<ThemeMode, ThemeColors> = {
@@ -54,6 +54,11 @@ export const colorsToCssVariables = (colors: ThemeColors) =>
 
 export const themeStyles = `
 :root {
+${colorsToCssVariables(light_mode_colors)}
+}
+
+:root.dark,
+:root[data-theme="dark"] {
 ${colorsToCssVariables(dark_mode_colors)}
 }
 

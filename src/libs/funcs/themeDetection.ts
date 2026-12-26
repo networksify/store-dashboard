@@ -1,34 +1,45 @@
 import type { Theme } from "@/constants/interfaces";
 
-const DEFAULT_THEME: Theme = "dark";
-
 export const THEMES: readonly Theme[] = ["dark", "light"];
 
 export const THEME_CHANGE_EVENT = "themechange";
+export const THEME_STORAGE_KEY = "theme";
+
+function getSystemTheme(): Theme {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return "light";
+  }
+
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
+}
 
 export function applyTheme(theme: Theme) {
   if (typeof document === "undefined") {
     return;
   }
 
-  document.documentElement.setAttribute("data-theme", theme);
+  const root = document.documentElement;
+  root.classList.toggle("dark", theme === "dark");
+  root.setAttribute("data-theme", theme);
 }
 
 export function getTheme(): Theme {
   if (typeof window === "undefined") {
-    return DEFAULT_THEME;
+    return "light";
   }
 
   try {
-    const theme = localStorage.getItem("theme");
+    const theme = localStorage.getItem(THEME_STORAGE_KEY);
     if (theme === "dark" || theme === "light") {
       return theme;
     }
-    return DEFAULT_THEME;
-  } catch (err) {
-    console.error(err);
-    return DEFAULT_THEME;
+  } catch {
+    // Storage can be unavailable in private mode; fall back to the OS setting.
   }
+
+  return getSystemTheme();
 }
 
 export function setTheme(theme: Theme) {
@@ -37,9 +48,9 @@ export function setTheme(theme: Theme) {
   }
 
   try {
-    localStorage.setItem("theme", theme);
-  } catch (err) {
-    console.error(err);
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch {
+    // Ignore storage failures and still apply the theme for this session.
   }
 
   applyTheme(theme);

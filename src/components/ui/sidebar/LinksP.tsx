@@ -1,4 +1,4 @@
-import { SidebarLinks, SidebarProps } from "@/constants/interfaces";
+import { SidebarLinks } from "@/constants/interfaces";
 import Link from "next/link";
 
 export const LinksP = (links: []) => {

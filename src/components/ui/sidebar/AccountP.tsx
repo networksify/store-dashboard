@@ -1,13 +1,24 @@
-import { sidebar } from "@/configs/translate/config";
-import { useLanguage } from "@/libs/funcs/useLanguage";
+"use client";
+
+import { Icon } from "@/components/dashboard/icons";
+import { useI18n } from "@/libs/i18n/I18nProvider";
 
 export const AccountP = () => {
-  const lang = useLanguage();
+  const { t } = useI18n();
 
   return (
-    <div className="flex items-center gap-2">
-      <div className="bg-[var(--button-color)] w-8 h-8 rounded-2xl"></div>
-      <h1 className="text-2xl font-bold">{sidebar[lang]?.account}</h1>
+    <div className="flex items-center gap-3">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[var(--border-color)] bg-[var(--surface-hover)] text-[var(--button-color)]">
+        <Icon name="user" className="h-5 w-5" />
+      </span>
+      <div className="min-w-0">
+        <p className="truncate text-sm font-bold text-[var(--text-default-color)]">
+          {t("sidebar.account")}
+        </p>
+        <p className="truncate text-xs text-[var(--text-muted-color)]">
+          {t("sidebar.role")}
+        </p>
+      </div>
     </div>
   );
 };

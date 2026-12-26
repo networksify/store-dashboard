@@ -22,6 +22,9 @@ export interface ButtonProps {
   title: string;
   onClick: () => void;
   className?: string | null | undefined;
+  type?: "button" | "submit" | "reset";
+  disabled?: boolean;
+  ariaLabel?: string;
 }
 
 export interface LinkCircleProps {

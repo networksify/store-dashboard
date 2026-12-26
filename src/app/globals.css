@@ -1,20 +1,32 @@
 @import url("https://fonts.googleapis.com/css2?family=Exo:ital,wght@0,100..900;1,100..900&display=swap");
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
-:root[data-theme="light"] {
-  color-scheme: light;
+:root.dark,
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 @layer base {
   html,
   body {
+    min-height: 100%;
     background: var(--bg);
     color: var(--text-default-color);
-    font-family: "Exo", sans-serif;
+    font-family: "Exo", "Segoe UI", Tahoma, sans-serif;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--button-color) 22%, transparent);
   }
 }
 
@@ -34,5 +46,15 @@
     border-radius: 1rem;
     backdrop-filter: blur(16px) saturate(140%);
     -webkit-backdrop-filter: blur(16px) saturate(140%);
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }

@@ -2,55 +2,27 @@
 
 import { setTheme } from "@/libs/funcs/themeDetection";
 import { useTheme } from "@/libs/funcs/useTheme";
+import { useI18n } from "@/libs/i18n/I18nProvider";
+import { Icon } from "@/components/dashboard/icons";
 
 export function ThemeButton() {
   const theme = useTheme();
+  const { t } = useI18n();
   const isDark = theme === "dark";
   const nextTheme = isDark ? "light" : "dark";
+  const label = isDark
+    ? t("header.switchToLight")
+    : t("header.switchToDark");
 
   return (
     <button
       type="button"
       onClick={() => setTheme(nextTheme)}
-      aria-label={`Switch to ${nextTheme} mode`}
-      title={`Switch to ${nextTheme} mode`}
-      className="glass inline-flex cursor-pointer items-center justify-center rounded-xl p-2 text-[color:var(--text-default-color)] transition-colors duration-200 hover:text-[color:var(--text-hove-color)]"
+      aria-label={label}
+      title={label}
+      className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[var(--border-color)] bg-[var(--surface)] text-[var(--text-default-color)] transition-colors hover:bg-[var(--surface-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DC2626]/40"
     >
-      {isDark ? (
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="h-4 w-4"
-        >
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2" />
-          <path d="M12 20v2" />
-          <path d="m4.93 4.93 1.41 1.41" />
-          <path d="m17.66 17.66 1.41 1.41" />
-          <path d="M2 12h2" />
-          <path d="M20 12h2" />
-          <path d="m6.34 17.66-1.41 1.41" />
-          <path d="m19.07 4.93-1.41 1.41" />
-        </svg>
-      ) : (
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="h-4 w-4"
-        >
-          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-        </svg>
-      )}
+      <Icon name={isDark ? "sun" : "moon"} className="h-5 w-5" />
     </button>
   );
 }

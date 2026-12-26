@@ -5,6 +5,11 @@ const DEFAULT_LANGUAGE: Lang = "en";
 export const LANGUAGES: readonly Lang[] = ["en", "ar", "tr"];
 
 export const LANGUAGE_CHANGE_EVENT = "languagechange";
+export const LANGUAGE_STORAGE_KEY = "lang";
+
+export function isLang(value: unknown): value is Lang {
+  return value === "en" || value === "ar" || value === "tr";
+}
 
 export function applyLanguage(lang: Lang) {
   if (typeof document === "undefined") {
@@ -21,13 +26,12 @@ export function getLanguage(): Lang {
   }
 
   try {
-    const language = localStorage.getItem("lang");
-    if (language === "en" || language === "ar" || language === "tr") {
+    const language = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    if (isLang(language)) {
       return language;
     }
     return DEFAULT_LANGUAGE;
-  } catch (err) {
-    console.error(err);
+  } catch {
     return DEFAULT_LANGUAGE;
   }
 }
@@ -38,9 +42,9 @@ export function setLanguage(lang: Lang) {
   }
 
   try {
-    localStorage.setItem("lang", lang);
-  } catch (err) {
-    console.error(err);
+    localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
+  } catch {
+    // Ignore storage failures and still apply the language for this session.
   }
 
   applyLanguage(lang);
@@ -61,5 +65,3 @@ export function subscribeLanguage(listener: (lang: Lang) => void) {
   window.addEventListener(LANGUAGE_CHANGE_EVENT, handler);
   return () => window.removeEventListener(LANGUAGE_CHANGE_EVENT, handler);
 }
-
-
