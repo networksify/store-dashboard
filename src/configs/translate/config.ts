@@ -22,13 +22,13 @@ export const sidebar: Record<Lang, SidebarProps> = {
     account: "Account",
   },
   tr: {
-    title: "ستور",
+    title: "Mağaza",
     overview: "Genel Bakış",
     stock: "Stok",
     sales: "Satışlar",
     settings: "Ayarlar",
     employees: "Çalışanlar",
     orders: "Siparişler",
-    account: "Acc",
+    account: "Hesap",
   },
 };
