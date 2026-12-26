@@ -16,6 +16,7 @@ import { SalesTrendCard } from "@/components/dashboard/SalesTrendCard";
 
 const REFRESH_DELAY_MS = 700;
 
+// TODO: Wire Overview to Supabase once KPI, low-stock and recent-order queries are implemented.
 export default function OverviewPart() {
   const { t, lang } = useI18n();
   const [ordersLoading, setOrdersLoading] = useState(false);

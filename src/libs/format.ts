@@ -18,6 +18,15 @@ export function formatCurrency(value: number, lang: Lang): string {
   }).format(value);
 }
 
+export function formatCurrencyPrecise(value: number, lang: Lang): string {
+  return new Intl.NumberFormat(getIntlLocale(lang), {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  }).format(value);
+}
+
 export function formatCompactCurrency(value: number, lang: Lang): string {
   return new Intl.NumberFormat(getIntlLocale(lang), {
     style: "currency",
@@ -44,6 +53,16 @@ export function formatOrderDate(iso: string, lang: Lang): string {
     day: "numeric",
     month: "short",
     year: "numeric",
+  }).format(new Date(iso));
+}
+
+export function formatOrderDateTime(iso: string, lang: Lang): string {
+  return new Intl.DateTimeFormat(getIntlLocale(lang), {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
   }).format(new Date(iso));
 }
 

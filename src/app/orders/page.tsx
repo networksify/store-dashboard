@@ -1,5 +1,5 @@
-import { PlaceholderPage } from "@/components/dashboard/PlaceholderPage";
+import OrdersPart from "@/components/main/Orders";
 
 export default function Page() {
-  return <PlaceholderPage />;
+  return <OrdersPart />;
 }

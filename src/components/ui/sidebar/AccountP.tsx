@@ -3,6 +3,7 @@
 import { Icon } from "@/components/dashboard/icons";
 import { useI18n } from "@/libs/i18n/I18nProvider";
 
+// TODO: Wire Account to Supabase auth/profile once the account module is implemented.
 export const AccountP = () => {
   const { t } = useI18n();
 
